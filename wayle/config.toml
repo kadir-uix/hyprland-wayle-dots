@@ -1,0 +1,191 @@
+# Wayle configuration file
+
+# Floating islands: the bar itself is transparent, each group is its own pill.
+[bar]
+location = "left"
+inset-edge = 0.5
+inset-ends = 0.65
+padding = 0.0
+padding-ends = 0.0
+module-gap = 0.5
+background-opacity = 0
+shadow = "none"
+button-variant = "basic"
+button-bg-opacity = 0
+button-border-location = "none"
+button-rounding = "full"
+button-label-weight = "medium"
+button-group-background = "bg-elevated"
+button-group-opacity = 95
+button-group-padding = 0.25
+button-group-module-gap = 0.15
+button-group-rounding = "full"
+button-group-border-location = "all"
+button-group-border-width = 1
+button-group-border-color = "border-default"
+dropdown-opacity = 100
+
+[[bar.layout]]
+monitor = "*"
+left = [
+  { name = "spaces", modules = ["dashboard", "hyprland-workspaces"] },
+  { name = "now-playing", modules = ["media"] },
+]
+center = []
+right = [
+  { name = "tray", modules = ["systray"] },
+  { name = "gpu", modules = ["custom-vram"] },
+  { name = "status", modules = ["bluetooth", "microphone", "volume"] },
+  { name = "alerts", modules = ["custom-theme", "notifications"] },
+  { name = "time", modules = ["clock"] },
+]
+
+# Example for a short second monitor (DP-1, 516 px tall): no media or tray, so the bar fits.
+# Rename DP-1 to your monitor, or delete this block.
+[[bar.layout]]
+monitor = "DP-1"
+left = [{ name = "spaces", modules = ["dashboard", "hyprland-workspaces"] }]
+center = []
+right = [
+  { name = "status", modules = ["bluetooth", "microphone", "volume"] },
+  { name = "alerts", modules = ["custom-theme", "notifications"] },
+  { name = "time", modules = ["clock"] },
+]
+
+[styling]
+rounding = "lg"
+
+# cloud-horizon: near-black sky, warm cloud browns, burnt-orange highlight.
+# The palette button in the bar switches to any file in themes/.
+[styling.palette]
+bg = "#030303"
+surface = "#110f0e"
+elevated = "#1e1714"
+fg = "#ecdccf"
+fg-muted = "#a68a72"
+primary = "#c8691a"
+red = "#c23a1c"
+yellow = "#cf975e"
+green = "#8f9a6b"
+blue = "#787987"
+
+[modules.dashboard]
+icon-override = "md-apps-symbolic"
+icon-color = "accent"
+
+[modules.hyprland-workspaces]
+display-mode = "icon"
+icon-size = 0.45
+workspace-padding = 0.3
+container-bg-color = "transparent"
+app-icons-show = false
+show-special = false
+min-workspace-count = 0
+
+# Show every workspace as a dot; unmapped ones fall back to their number.
+[modules.hyprland-workspaces.workspace-map]
+1 = { icon = "tbf-circle-symbolic" }
+2 = { icon = "tbf-circle-symbolic" }
+3 = { icon = "tbf-circle-symbolic" }
+4 = { icon = "tbf-circle-symbolic" }
+5 = { icon = "tbf-circle-symbolic" }
+6 = { icon = "tbf-circle-symbolic" }
+7 = { icon = "tbf-circle-symbolic" }
+8 = { icon = "tbf-circle-symbolic" }
+9 = { icon = "tbf-circle-symbolic" }
+10 = { icon = "tbf-circle-symbolic" }
+11 = { icon = "tbf-circle-symbolic" }
+12 = { icon = "tbf-circle-symbolic" }
+13 = { icon = "tbf-circle-symbolic" }
+14 = { icon = "tbf-circle-symbolic" }
+15 = { icon = "tbf-circle-symbolic" }
+16 = { icon = "tbf-circle-symbolic" }
+17 = { icon = "tbf-circle-symbolic" }
+18 = { icon = "tbf-circle-symbolic" }
+19 = { icon = "tbf-circle-symbolic" }
+20 = { icon = "tbf-circle-symbolic" }
+
+[modules.media]
+icon-type = "default"
+icon-name = "md-music_note-symbolic"
+icon-color = "accent"
+label-show = false
+label-color = "fg-default"
+label-max-length = 32
+
+[modules.clock]
+left-click = "dropdown:calendar"
+format = "%H\n%M"
+icon-show = true
+icon-name = "md-schedule-symbolic"
+icon-color = "accent"
+label-color = "fg-default"
+
+[modules.bluetooth]
+disabled-icon = "md-bluetooth_disabled-symbolic"
+disconnected-icon = "md-bluetooth-symbolic"
+connected-icon = "md-bluetooth_connected-symbolic"
+searching-icon = "md-bluetooth_searching-symbolic"
+icon-color = "fg-muted"
+label-show = false
+
+[modules.microphone]
+icon-active = "md-mic-symbolic"
+icon-muted = "md-mic_off-symbolic"
+icon-color = "fg-muted"
+label-show = false
+
+[modules.volume]
+level-icons = ["md-volume_down-symbolic", "md-volume_up-symbolic"]
+# Copy of md-volume_off with its path marked "error", so it shows red.
+icon-muted = "volume-muted-highlight-symbolic"
+icon-color = "fg-muted"
+label-show = false
+label-color = "fg-default"
+
+[modules.notifications]
+popup-urgency-bar = "none"
+popup-position = "bottom-center"
+popup-margin-y = 16.0
+icon-name = "md-notifications-symbolic"
+icon-unread = "md-notifications_unread-symbolic"
+icon-dnd = "md-notifications_off-symbolic"
+icon-color = "accent"
+label-show = false
+
+[modules.systray]
+button-bg-color = "transparent"
+
+# Themed tray icons, colored like the other muted bar icons. Examples: match your own apps' tray names.
+[[modules.systray.overrides]]
+name = "*NordVPN*"
+icon = "si-nordvpn-symbolic"
+color = "fg-muted"
+
+[[modules.systray.overrides]]
+name = "*opendeck*"
+icon = "md-grid_view-symbolic"
+color = "fg-muted"
+
+# Palette button: opens a Fuzzel menu of the files in themes/.
+[[modules.custom]]
+id = "theme"
+icon-name = "md-palette-symbolic"
+icon-color = "fg-muted"
+label-show = false
+tooltip-format = "Change theme"
+left-click = "$HOME/.config/wayle/scripts/theme-picker"
+
+# Needs an NVIDIA GPU; remove this block and "custom-vram" from the layout otherwise.
+# VRAM used on the NVIDIA GPU in GB (1024-based, as GPU sizes are sold).
+[[modules.custom]]
+id = "vram"
+command = """
+nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits |
+awk -F', ' 'NR == 1 { printf "{\\"used\\": \\"%.1f\\", \\"tooltip\\": \\"VRAM %.1f / %.1f GB\\"}\\n", $1 / 1024, $1 / 1024, $2 / 1024 }'
+"""
+interval-ms = 5000
+format = "{{ used }}\nGB"
+icon-name = "ld-memory-stick-symbolic"
+icon-color = "fg-muted"
+label-color = "fg-default"

@@ -1,0 +1,90 @@
+# hyprland-wayle-dots
+
+A warm, dark Hyprland desktop: a floating [Wayle](https://github.com/wayle-rs/wayle) sidebar of pill-shaped groups, 23 switchable color themes, a Fuzzel launcher, translucent blurred windows, and a dotted wave greeting in fish.
+
+The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a burnt-orange highlight.
+
+## What's included
+
+| Folder | Goes to | What it is |
+|---|---|---|
+| `wayle/config.toml` | `~/.config/wayle/` | Left floating bar: workspace dots, media, tray, VRAM, Bluetooth, mic, volume, theme button, notifications, clock |
+| `wayle/styles/index.scss` | `~/.config/wayle/styles/` | Pill padding, workspace dots, glass panels |
+| `wayle/themes/` | `~/.config/wayle/themes/` | 23 palettes, including cloud-horizon and dark-glass |
+| `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews; applies a theme to Wayle and to Hyprland's window borders |
+| `wayle/icons/` | `~/.local/share/wayle/icons/hicolor/scalable/actions/` | A red "muted" volume icon |
+| `hypr/wayle.lua` | your Hyprland config | Super-tap launcher, fast layer animations, theme border colors, bar blur, autostart |
+| `hypr/hyprpaper.conf` | `~/.config/hypr/` | Wallpaper (bring your own image) |
+| `fuzzel/fuzzel.ini` | `~/.config/fuzzel/` | Launcher look |
+| `foot/foot.ini` | `~/.config/foot/` | Translucent terminal |
+| `fish/` | `~/.config/fish/` | Wave greeting and the fastfetch preset |
+| `caelestia/hypr-vars.lua` | `~/.config/caelestia/` | Window opacity and blur, for Caelestia users only |
+
+## Requirements
+
+- Hyprland with a Lua config (written on 0.57.2)
+- Wayle 0.7.1 (Arch: `wayle-bin` from the AUR)
+- Fuzzel, foot, fish, fastfetch, hyprpaper
+- Python 3.11 or newer (theme picker)
+- Fonts: Inter, JetBrains Mono Nerd Font; icon theme: Papirus-Dark
+- NVIDIA GPU with `nvidia-smi` for the VRAM pill (or remove it, see below)
+
+## Install
+
+Back up your own files first: these steps overwrite them.
+
+1. Clone the repo:
+
+   ```sh
+   git clone https://github.com/kadir-uix/hyprland-wayle-dots
+   cd hyprland-wayle-dots
+   ```
+
+2. Copy the configs:
+
+   ```sh
+   mkdir -p ~/.config/{wayle,fuzzel,foot,hypr,fish} ~/.local/share/wayle/icons/hicolor/scalable/actions
+   cp -r wayle/config.toml wayle/styles wayle/themes wayle/scripts ~/.config/wayle/
+   cp wayle/icons/*.svg ~/.local/share/wayle/icons/hicolor/scalable/actions/
+   cp fuzzel/fuzzel.ini ~/.config/fuzzel/
+   cp foot/foot.ini ~/.config/foot/
+   cp hypr/hyprpaper.conf ~/.config/hypr/
+   cp -r fish/functions fish/greeting.txt ~/.config/fish/
+   ```
+
+3. Install the bar icons (Material Symbols and Simple Icons):
+
+   ```sh
+   wayle icons install material apps bluetooth bluetooth_connected bluetooth_disabled \
+       bluetooth_searching mic mic_off music_note notifications notifications_off \
+       notifications_unread palette schedule volume_down volume_up grid_view
+   wayle icons install simple-icons nordvpn
+   ```
+
+4. Get the fastfetch preset. The `groups` preset is by [LierB](https://github.com/LierB/fastfetch) and is not copied here:
+
+   ```sh
+   git clone https://github.com/LierB/fastfetch ~/.local/share/fastfetch
+   ```
+
+5. Add the Hyprland part: copy `hypr/wayle.lua` to `~/.config/hypr/` and load it at the end of your config with `dofile(os.getenv("HOME") .. "/.config/hypr/wayle.lua")`, or paste in the parts you want. It starts Wayle and hyprpaper at login.
+
+6. Put a wallpaper path in `~/.config/hypr/hyprpaper.conf`, then log out and back in.
+
+## Make it yours
+
+- **Themes:** click the palette button in the bar, or run `~/.config/wayle/scripts/theme-picker <name>`. Add a theme by copying any file in `themes/` and changing the colors. Themes named `*-glass` get translucent pills.
+- **Second monitor:** `config.toml` has a smaller layout for a monitor named `DP-1`. Rename it to your monitor or delete that block.
+- **No NVIDIA GPU:** delete the `vram` block at the end of `config.toml` and `"custom-vram"` from the layout.
+- **Tray icons:** the NordVPN and OpenDeck overrides in `config.toml` are examples; match your own apps.
+- **Animations:** `hypr/wayle.lua` uses Caelestia's `emphasizedDecel` and `emphasizedAccel` curves. Without Caelestia, use your own curve names.
+- **Window look:** windows use 0.93 opacity, blur size 4 with 2 passes, and no shadows. Caelestia users can copy `caelestia/hypr-vars.lua`; others set these in Hyprland's `decoration` section.
+- **Auto-hide bar:** see [wayle-auto-hide](https://github.com/kadir-uix/wayle-auto-hide).
+
+## Credits
+
+- [Wayle](https://github.com/wayle-rs/wayle), the bar.
+- fastfetch layout: the `groups` preset by [LierB](https://github.com/LierB/fastfetch).
+- Greeting art: a braille rendering of a dotted version of Hokusai's *The Great Wave off Kanagawa*.
+- Icons: Material Symbols by Google (Apache 2.0) and Simple Icons. The red muted icon is a recolored Material Symbols icon.
+- The wallpaper is not included; it is someone else's work.

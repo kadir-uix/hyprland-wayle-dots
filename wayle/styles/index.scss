@@ -1,0 +1,27 @@
+// Custom Wayle styles. Anything here overrides the built-in styling.
+// Use @import "name" to bring in _name.scss from this folder.
+
+// Extra room above and below the contents of each bar pill.
+.bar.left .bar-group {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+// Workspace dots: no background behind the active one, just a larger accent dot.
+.workspace.indicator-background.active {
+  background-color: transparent;
+}
+.workspace.active.indicator-background .workspace-icon,
+.workspace.active.indicator-background .workspace-custom-icon {
+  color: var(--ws-active-color);
+  transform: scale(1.5);
+}
+
+// Glass panels: translucent backgrounds only, so text stays fully opaque. Hyprland adds the blur.
+.dropdown {
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+}
+.dropdown-header,
+.dropdown-footer {
+  background: color-mix(in srgb, var(--bg-elevated) 30%, transparent);
+}
