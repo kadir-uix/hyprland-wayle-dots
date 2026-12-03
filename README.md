@@ -22,6 +22,46 @@ The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a 
 | `fish/` | `~/.config/fish/` | Wave greeting and the fastfetch preset |
 | `caelestia/hypr-vars.lua` | `~/.config/caelestia/` | Window opacity and blur, for Caelestia users only |
 
+## Take only what you need
+
+Every piece works on its own. Open a link, copy the file, and put it where the last column says.
+
+| Piece | Files | Put it in |
+|---|---|---|
+| Wayle bar config | [`wayle/config.toml`](wayle/config.toml) | `~/.config/wayle/` |
+| Wayle styles (pills, workspace dots, glass panels) | [`wayle/styles/index.scss`](wayle/styles/index.scss) | `~/.config/wayle/styles/` |
+| cloud-horizon color theme | [`wayle/themes/cloud-horizon.toml`](wayle/themes/cloud-horizon.toml) | `~/.config/wayle/themes/` |
+| All 23 color themes | [`wayle/themes/`](wayle/themes) | `~/.config/wayle/themes/` |
+| Theme picker (Fuzzel menu) | [`wayle/scripts/theme-picker`](wayle/scripts/theme-picker) | `~/.config/wayle/scripts/` |
+| Fuzzel launcher | [`fuzzel/fuzzel.ini`](fuzzel/fuzzel.ini) | `~/.config/fuzzel/` |
+| Foot terminal | [`foot/foot.ini`](foot/foot.ini) | `~/.config/foot/` |
+| Fish wave greeting | [`fish/functions/fish_greeting.fish`](fish/functions/fish_greeting.fish) and [`fish/greeting.txt`](fish/greeting.txt) | `~/.config/fish/functions/` and `~/.config/fish/` |
+| fastfetch layout | [`fish/functions/fastfetch.fish`](fish/functions/fastfetch.fish), plus the [LierB preset](https://github.com/LierB/fastfetch) | `~/.config/fish/functions/` |
+| Hyprland extras (Super launcher, animations, bar blur) | [`hypr/wayle.lua`](hypr/wayle.lua) | your Hyprland config |
+| Wallpaper setup | [`hypr/hyprpaper.conf`](hypr/hyprpaper.conf) | `~/.config/hypr/` |
+
+The cloud-horizon colors, if you want them in another app:
+
+| Role | Color |
+|---|---|
+| Background | `#030303` |
+| Surface | `#110f0e` |
+| Raised surface | `#1e1714` |
+| Text | `#ecdccf` |
+| Muted text | `#a68a72` |
+| Highlight | `#c8691a` |
+| Red | `#c23a1c` |
+| Yellow | `#cf975e` |
+| Green | `#8f9a6b` |
+| Blue | `#787987` |
+
+To download one file from a terminal, use its raw link, for example:
+
+```sh
+curl -fLo ~/.config/fuzzel/fuzzel.ini --create-dirs \
+  https://raw.githubusercontent.com/kadir-uix/hyprland-wayle-dots/main/fuzzel/fuzzel.ini
+```
+
 ## Requirements
 
 - Hyprland with a Lua config (written on 0.57.2)
