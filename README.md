@@ -13,11 +13,12 @@ The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a 
 | `wayle/config.toml` | `~/.config/wayle/` | Left floating bar: workspace dots with the active workspace's app icons, media, tray, VRAM, Bluetooth, mic, volume, theme button, notifications, clock |
 | `wayle/styles/index.scss` | `~/.config/wayle/styles/` | Pill padding, workspace dots and active pill, faded buttons, glass panels, square cover art |
 | `wayle/themes/` | `~/.config/wayle/themes/` | 23 palettes, including cloud-horizon and dark-glass |
-| `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews; applies a theme to Wayle and to Hyprland's window borders |
+| `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews; applies a theme to Wayle, Hyprland's window borders, Fuzzel, and (with caelestia-cli) GTK and Qt apps |
+| `wayle/scripts/app-colors` | `~/.config/wayle/scripts/` | Used by the theme picker: colors GTK apps (Thunar included) and Qt apps through caelestia-cli's templates |
 | `wayle/icons/` | `~/.local/share/wayle/icons/hicolor/scalable/actions/` | A red "muted" volume icon |
 | `hypr/wayle.lua` | your Hyprland config | Super-tap launcher, fast layer animations, theme border colors, bar blur, autostart |
 | `hypr/hyprpaper.conf` | `~/.config/hypr/` | Wallpaper (bring your own image) |
-| `fuzzel/fuzzel.ini` | `~/.config/fuzzel/` | Launcher look |
+| `fuzzel/fuzzel.ini`, `fuzzel/colors.ini` | `~/.config/fuzzel/` | Launcher look; the theme picker rewrites `colors.ini` |
 | `foot/foot.ini` | `~/.config/foot/` | Translucent terminal |
 | `fish/` | `~/.config/fish/` | Wave greeting and the fastfetch preset |
 | `caelestia/hypr-vars.lua` | `~/.config/caelestia/` | Window opacity and blur, for Caelestia users only |
@@ -32,8 +33,8 @@ Every piece works on its own. Open a link, copy the file, and put it where the l
 | Wayle styles (pills, workspace dots, active pill, glass panels) | [`wayle/styles/index.scss`](wayle/styles/index.scss) | `~/.config/wayle/styles/` |
 | cloud-horizon color theme | [`wayle/themes/cloud-horizon.toml`](wayle/themes/cloud-horizon.toml) | `~/.config/wayle/themes/` |
 | All 23 color themes | [`wayle/themes/`](wayle/themes) | `~/.config/wayle/themes/` |
-| Theme picker (Fuzzel menu) | [`wayle/scripts/theme-picker`](wayle/scripts/theme-picker) | `~/.config/wayle/scripts/` |
-| Fuzzel launcher | [`fuzzel/fuzzel.ini`](fuzzel/fuzzel.ini) | `~/.config/fuzzel/` |
+| Theme picker (Fuzzel menu) | [`wayle/scripts/theme-picker`](wayle/scripts/theme-picker) and [`wayle/scripts/app-colors`](wayle/scripts/app-colors) | `~/.config/wayle/scripts/` |
+| Fuzzel launcher | [`fuzzel/fuzzel.ini`](fuzzel/fuzzel.ini) and [`fuzzel/colors.ini`](fuzzel/colors.ini) | `~/.config/fuzzel/` (keep both: `fuzzel.ini` includes `colors.ini`) |
 | Foot terminal | [`foot/foot.ini`](foot/foot.ini) | `~/.config/foot/` |
 | Fish wave greeting | [`fish/functions/fish_greeting.fish`](fish/functions/fish_greeting.fish) and [`fish/greeting.txt`](fish/greeting.txt) | `~/.config/fish/functions/` and `~/.config/fish/` |
 | fastfetch layout | [`fish/functions/fastfetch.fish`](fish/functions/fastfetch.fish), plus the [LierB preset](https://github.com/LierB/fastfetch) | `~/.config/fish/functions/` |
@@ -68,6 +69,7 @@ curl -fLo ~/.config/fuzzel/fuzzel.ini --create-dirs \
 - Wayle 0.7.1 (Arch: `wayle-bin` from the AUR)
 - Fuzzel, foot, fish, fastfetch, hyprpaper
 - Python 3.11 or newer (theme picker)
+- Optional: [caelestia-cli](https://github.com/caelestia-dots/cli), for theming GTK apps (Thunar included) and Qt apps with the picker. Without it the bar, window borders and Fuzzel still switch.
 - Fonts: Inter, JetBrains Mono Nerd Font; icon theme: Papirus-Dark
 - NVIDIA GPU with `nvidia-smi` for the VRAM pill (or remove it, see below)
 
@@ -88,7 +90,7 @@ Back up your own files first: these steps overwrite them.
    mkdir -p ~/.config/{wayle,fuzzel,foot,hypr,fish} ~/.local/share/wayle/icons/hicolor/scalable/actions
    cp -r wayle/config.toml wayle/styles wayle/themes wayle/scripts ~/.config/wayle/
    cp wayle/icons/*.svg ~/.local/share/wayle/icons/hicolor/scalable/actions/
-   cp fuzzel/fuzzel.ini ~/.config/fuzzel/
+   cp fuzzel/fuzzel.ini fuzzel/colors.ini ~/.config/fuzzel/
    cp foot/foot.ini ~/.config/foot/
    cp hypr/hyprpaper.conf ~/.config/hypr/
    cp -r fish/functions fish/greeting.txt ~/.config/fish/
@@ -115,7 +117,7 @@ Back up your own files first: these steps overwrite them.
 
 ## Make it yours
 
-- **Themes:** click the palette button in the bar, or run `~/.config/wayle/scripts/theme-picker <name>`. Add a theme by copying any file in `themes/` and changing the colors. Themes named `*-glass` get translucent pills.
+- **Themes:** click the palette button in the bar, or run `~/.config/wayle/scripts/theme-picker <name>`. A pick updates the bar, window borders and Fuzzel right away. With caelestia-cli it also rewrites `gtk.css` and `thunar.css` in `~/.config/gtk-3.0` and `gtk-4.0`, and `~/.config/qtengine/caelestia.colors`; back those up if you have your own. GTK and Qt apps change when they next start. Add a theme by copying any file in `themes/` and changing the colors. Themes named `*-glass` get translucent pills.
 - **Second monitor:** `config.toml` has a smaller layout for a monitor named `DP-1`. Rename it to your monitor or delete that block.
 - **No NVIDIA GPU:** delete the `vram` block at the end of `config.toml` and `"custom-vram"` from the layout.
 - **Tray icons:** the NordVPN and OpenDeck overrides in `config.toml` are examples; match your own apps.

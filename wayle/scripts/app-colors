@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Color GTK apps (Thunar included) and Qt apps from a Wayle theme file.
+
+Fills caelestia-cli's GTK, Thunar and Qt templates with the theme's colors.
+Unlike `caelestia scheme set`, it leaves the icon theme, Papirus folders and
+Fuzzel alone. Apps pick up the new colors when they next start.
+
+Usage: app-colors <theme.toml>
+"""
+import glob
+import importlib.util
+import os
+import sys
+import tomllib
+from pathlib import Path
+
+
+def find_templates():
+    """Locate caelestia-cli's templates for whichever Python it is installed in."""
+    spec = importlib.util.find_spec("caelestia")
+    roots = [Path(spec.origin).parent] if spec and spec.origin else []
+    roots += [Path(p) for p in sorted(glob.glob("/usr/lib/python3*/site-packages/caelestia"))]
+    for root in roots:
+        if (root / "data/templates/gtk.css").is_file():
+            return root / "data/templates"
+    return None
+
+
+TEMPLATES = find_templates()
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+
+
+def rgb(c):
+    c = c.lstrip("#")
+    return [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def mix(a, b, t):
+    """Blend color a toward b by t (0..1)."""
+    return "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(rgb(a), rgb(b)))
+
+
+def luminance(c):
+    r, g, b = rgb(c)
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+
+
+def material(p):
+    """Map the 10 Wayle palette colors to the Material names the templates use."""
+    h = lambda c: c.lstrip("#")
+    bg, surface, elevated, fg, muted = p["bg"], p["surface"], p["elevated"], p["fg"], p["fg_muted"]
+    primary = p["primary"]
+    on_primary = h(bg) if luminance(primary) > 0.4 else h(fg)
+    colors = {
+        "background": h(bg), "onBackground": h(fg),
+        "surface": h(bg), "surfaceDim": h(bg),
+        "surfaceContainerLowest": h(bg),
+        "surfaceContainerLow": mix(bg, surface, 0.5),
+        "surfaceContainer": h(surface),
+        "surfaceContainerHigh": h(elevated),
+        "surfaceContainerHighest": mix(elevated, fg, 0.08),
+        "surfaceVariant": h(elevated),
+        "onSurface": h(fg), "onSurfaceVariant": h(muted),
+        "outline": mix(muted, bg, 0.5),
+        "inverseSurface": h(fg),
+        "primary": h(primary), "onPrimary": on_primary,
+        "inversePrimary": mix(primary, bg, 0.4),
+        "secondary": mix(primary, muted, 0.5),
+        "secondaryContainer": mix(primary, bg, 0.7),
+        "onSecondaryContainer": h(fg),
+        "klink": h(p["blue"]), "kvisited": mix(p["blue"], p["red"], 0.5),
+        "kpositive": h(p["green"]), "kneutral": h(p["yellow"]), "knegative": h(p["red"]),
+    }
+    for k in ("klink", "kvisited", "kpositive", "kneutral", "knegative"):
+        colors[k + "Selection"] = mix(colors[k], bg, 0.5)
+    return colors
+
+
+def fill(template, colors):
+    text = (TEMPLATES / template).read_text()
+    for name, color in colors.items():
+        text = text.replace(f"{{{{ ${name} }}}}", f"#{color}")
+    return text
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
+def main():
+    with open(sys.argv[1], "rb") as f:
+        colors = material(tomllib.load(f))
+    if TEMPLATES is None:
+        sys.exit("app-colors: caelestia-cli is not installed, so GTK and Qt apps keep their colors")
+    gtk, thunar = fill("gtk.css", colors), fill("thunar.css", colors)
+    for version in ("gtk-3.0", "gtk-4.0"):
+        write(CONFIG / version / "gtk.css", gtk)
+        write(CONFIG / version / "thunar.css", thunar)
+    write(CONFIG / "qtengine" / "caelestia.colors", fill("qtdark.colors", colors))
+
+
+if __name__ == "__main__":
+    main()
