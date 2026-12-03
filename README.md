@@ -4,6 +4,8 @@ A warm, dark Hyprland desktop: a floating [Wayle](https://github.com/wayle-rs/wa
 
 The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a burnt-orange highlight.
 
+![Desktop with the cloud-horizon theme, the Wayle sidebar on the left and the fish wave greeting in a terminal](screenshots/desktop.jpg)
+
 ## What's included
 
 | Folder | Goes to | What it is |
