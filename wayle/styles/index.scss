@@ -85,3 +85,10 @@
 .media {
   opacity: 0.45;
 }
+
+// VRAM pill: smaller, fixed-width digits so "1.7" and "15.7" take the same room
+// and the bar never changes width (which would push the windows).
+.custom menubutton.bar-button .bar-button-label {
+  font-size: 9px;
+  font-feature-settings: "tnum";
+}
