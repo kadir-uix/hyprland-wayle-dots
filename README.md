@@ -111,7 +111,7 @@ Back up your own files first: these steps overwrite them.
 
 5. Add the Hyprland part: copy `hypr/wayle.lua` to `~/.config/hypr/` and load it at the end of your config with `dofile(os.getenv("HOME") .. "/.config/hypr/wayle.lua")`, or paste in the parts you want. It starts Wayle and hyprpaper at login.
 
-6. Put a wallpaper path in `~/.config/hypr/hyprpaper.conf`, then log out and back in.
+6. Put a wallpaper path in `~/.config/hypr/hyprpaper.conf`, then log out and back in. The wallpaper in the screenshot is by [@Macbaconai](https://x.com/Macbaconai/status/1866207809840324739).
 
 ## Make it yours
 
@@ -129,4 +129,4 @@ Back up your own files first: these steps overwrite them.
 - fastfetch layout: the `groups` preset by [LierB](https://github.com/LierB/fastfetch).
 - Greeting art: a braille rendering of a dotted version of Hokusai's *The Great Wave off Kanagawa*.
 - Icons: Material Symbols by Google (Apache 2.0) and Simple Icons. The red muted icon is a recolored Material Symbols icon.
-- The wallpaper is not included; it is someone else's work.
+- Wallpaper by [Mac Baconai (@Macbaconai)](https://x.com/Macbaconai/status/1866207809840324739). It is not included here: download it from the original post.
