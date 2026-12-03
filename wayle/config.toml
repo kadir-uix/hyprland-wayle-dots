@@ -71,14 +71,21 @@ blue = "#787987"
 
 [modules.dashboard]
 icon-override = "md-apps-symbolic"
-icon-color = "accent"
+icon-color = "fg-muted"
 
 [modules.hyprland-workspaces]
 display-mode = "icon"
 icon-size = 0.45
 workspace-padding = 0.3
 container-bg-color = "transparent"
-app-icons-show = false
+# Icons of the apps on each workspace; styles/index.scss shows them only on the active one.
+app-icons-show = true
+# Spacing comes from styles/index.scss instead, so hidden icons leave no gaps.
+icon-gap = 0
+# No divider: its default space pushes the dot off center.
+divider = ""
+# Dot for an empty active workspace (its normal dot is hidden in styles/index.scss).
+app-icons-empty = "tbf-circle-symbolic"
 show-special = false
 min-workspace-count = 0
 
@@ -106,9 +113,10 @@ min-workspace-count = 0
 20 = { icon = "tbf-circle-symbolic" }
 
 [modules.media]
+# Playlist icon (static; spinning-disc mode would rotate it).
 icon-type = "default"
-icon-name = "md-music_note-symbolic"
-icon-color = "accent"
+icon-name = "md-queue_music-symbolic"
+icon-color = "fg-muted"
 label-show = false
 label-color = "fg-default"
 label-max-length = 32

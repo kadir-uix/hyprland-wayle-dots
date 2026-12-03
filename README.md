@@ -10,8 +10,8 @@ The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a 
 
 | Folder | Goes to | What it is |
 |---|---|---|
-| `wayle/config.toml` | `~/.config/wayle/` | Left floating bar: workspace dots, media, tray, VRAM, Bluetooth, mic, volume, theme button, notifications, clock |
-| `wayle/styles/index.scss` | `~/.config/wayle/styles/` | Pill padding, workspace dots, glass panels |
+| `wayle/config.toml` | `~/.config/wayle/` | Left floating bar: workspace dots with the active workspace's app icons, media, tray, VRAM, Bluetooth, mic, volume, theme button, notifications, clock |
+| `wayle/styles/index.scss` | `~/.config/wayle/styles/` | Pill padding, workspace dots and active pill, faded buttons, glass panels, square cover art |
 | `wayle/themes/` | `~/.config/wayle/themes/` | 23 palettes, including cloud-horizon and dark-glass |
 | `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews; applies a theme to Wayle and to Hyprland's window borders |
 | `wayle/icons/` | `~/.local/share/wayle/icons/hicolor/scalable/actions/` | A red "muted" volume icon |
@@ -29,7 +29,7 @@ Every piece works on its own. Open a link, copy the file, and put it where the l
 | Piece | Files | Put it in |
 |---|---|---|
 | Wayle bar config | [`wayle/config.toml`](wayle/config.toml) | `~/.config/wayle/` |
-| Wayle styles (pills, workspace dots, glass panels) | [`wayle/styles/index.scss`](wayle/styles/index.scss) | `~/.config/wayle/styles/` |
+| Wayle styles (pills, workspace dots, active pill, glass panels) | [`wayle/styles/index.scss`](wayle/styles/index.scss) | `~/.config/wayle/styles/` |
 | cloud-horizon color theme | [`wayle/themes/cloud-horizon.toml`](wayle/themes/cloud-horizon.toml) | `~/.config/wayle/themes/` |
 | All 23 color themes | [`wayle/themes/`](wayle/themes) | `~/.config/wayle/themes/` |
 | Theme picker (Fuzzel menu) | [`wayle/scripts/theme-picker`](wayle/scripts/theme-picker) | `~/.config/wayle/scripts/` |
@@ -98,7 +98,7 @@ Back up your own files first: these steps overwrite them.
 
    ```sh
    wayle icons install material apps bluetooth bluetooth_connected bluetooth_disabled \
-       bluetooth_searching mic mic_off music_note notifications notifications_off \
+       bluetooth_searching mic mic_off queue_music notifications notifications_off \
        notifications_unread palette schedule volume_down volume_up grid_view
    wayle icons install simple-icons nordvpn
    ```

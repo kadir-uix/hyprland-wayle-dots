@@ -7,14 +7,18 @@
   padding-bottom: 6px;
 }
 
-// Workspace dots: no background behind the active one, just a larger accent dot.
+// Workspace dots: the active workspace gets a darker pill.
 .workspace.indicator-background.active {
-  background-color: transparent;
+  background-color: var(--bg-surface);
+  border-radius: 999px;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
-.workspace.active.indicator-background .workspace-icon,
-.workspace.active.indicator-background .workspace-custom-icon {
-  color: var(--ws-active-color);
-  transform: scale(1.5);
+// Space above each app icon on the active workspace only, so hidden icons take no room.
+// The icons are drawn larger than the dot (icon-size in config.toml sizes the dots).
+.workspace.active .workspace-icon {
+  margin-top: 0.6rem;
+  -gtk-icon-size: calc(var(--ws-icon-size-px) * 1.7px);
 }
 
 // Glass panels: translucent backgrounds only, so text stays fully opaque. Hyprland adds the blur.
@@ -24,4 +28,60 @@
 .dropdown-header,
 .dropdown-footer {
   background: color-mix(in srgb, var(--bg-elevated) 30%, transparent);
+}
+
+// App icons only on the active workspace: collapse them everywhere else.
+.workspace:not(.active) .workspace-icon {
+  -gtk-icon-size: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+// Wayle colors them for a filled background, which the dots style removes.
+.workspace.active.indicator-background .workspace-icon {
+  color: var(--fg-muted);
+}
+
+// Inactive workspace dots fade back so the active one stands out.
+.workspace:not(.active) .workspace-custom-icon {
+  opacity: 0.45;
+}
+
+// On the active workspace the app icons replace the dot. An empty active
+// workspace shows Wayle's "empty" icon instead, set to a dot in config.toml.
+.workspace.active.indicator-background .workspace-custom-icon {
+  -gtk-icon-size: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+}
+.workspace.active.indicator-background .workspace-icon-empty {
+  color: var(--ws-active-color);
+  margin-top: 0;
+  -gtk-icon-size: calc(var(--ws-icon-size-px) * 1.2px);
+}
+.workspace.active .workspace-icon:first-child {
+  margin-top: 0;
+}
+
+// Faded app grid button, matching the inactive workspace dots.
+.dashboard {
+  opacity: 0.45;
+}
+
+// Square cover art in the media panel. The panel is 380 px wide, so 65 px side
+// margins leave a 250 px box; min-height makes it 250 px tall (the panel grows).
+.media-artwork {
+  min-height: 250px;
+  margin-left: 65px;
+  margin-right: 65px;
+  border-radius: 12px;
+}
+
+// Faded media button, like the app grid and inactive dots.
+.media {
+  opacity: 0.45;
 }
