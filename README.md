@@ -13,7 +13,7 @@ The default theme is **cloud-horizon**: near-black sky, warm cloud browns and a 
 | `wayle/config.toml` | `~/.config/wayle/` | Left floating bar: workspace dots with the active workspace's app icons, media, tray, VRAM, Bluetooth, mic, volume, theme button, notifications, clock |
 | `wayle/styles/index.scss` | `~/.config/wayle/styles/` | Pill padding, workspace dots and active pill, faded buttons, glass panels, square cover art |
 | `wayle/themes/` | `~/.config/wayle/themes/` | 23 palettes, including cloud-horizon and dark-glass |
-| `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews; applies a theme to Wayle, Hyprland's window borders, Fuzzel, and (with caelestia-cli) GTK and Qt apps |
+| `wayle/scripts/theme-picker` | `~/.config/wayle/scripts/` | Fuzzel menu with color previews that marks the active theme; applies a theme to Wayle, Hyprland's window borders, Fuzzel, and (with caelestia-cli) GTK and Qt apps |
 | `wayle/scripts/app-colors` | `~/.config/wayle/scripts/` | Used by the theme picker: colors GTK apps (Thunar included) and Qt apps through caelestia-cli's templates |
 | `wayle/icons/` | `~/.local/share/wayle/icons/hicolor/scalable/actions/` | A red "muted" volume icon |
 | `hypr/wayle.lua` | your Hyprland config | Super-tap launcher, fast layer animations, theme border colors, bar blur, autostart |

@@ -11,13 +11,32 @@ else
     # Draw each palette as a small SVG and show it as the entry's icon.
     previews="${XDG_CACHE_HOME:-$HOME/.cache}/wayle/theme-previews"
     mkdir -p "$previews"
-    name=$(python3 -c '
+    # The menu goes to a file (its entries contain NUL bytes); stdout is the active theme.
+    menu="$previews/menu"
+    marker="  (active)"
+    current=$(python3 -c '
 import sys, tomllib
 from pathlib import Path
 
-themes, previews = map(Path, sys.argv[1:])
+themes, previews, menu = map(Path, sys.argv[1:4])
+marker = sys.argv[4]
+lines, current = [], ""
+
+# The active theme is the one whose colors Wayle uses now: runtime.toml (set by
+# this picker) overrides config.toml.
+active_palette = {}
+for conf in ("config.toml", "runtime.toml"):
+    try:
+        data = tomllib.loads((themes.parent / conf).read_text())
+    except (OSError, tomllib.TOMLDecodeError):
+        continue
+    active_palette.update(data.get("styling", {}).get("palette", {}))
+norm = lambda p: {k.replace("_", "-"): v.lower() for k, v in p.items()}
+active_palette = norm(active_palette)
+
 for path in sorted(themes.glob("*.toml")):
     p = tomllib.loads(path.read_text())
+    active = all(active_palette.get(k) == v for k, v in norm(p).items())
     dots = "".join(
         f"""<circle cx="{14 + 18 * (i % 3)}" cy="{23 + 18 * (i // 3)}" r="7" fill="{p[k]}"/>"""
         for i, k in enumerate(("primary", "fg", "red", "yellow", "green", "blue"))
@@ -29,9 +48,16 @@ for path in sorted(themes.glob("*.toml")):
         f"""<rect x="1" y="5" width="62" height="54" rx="14" fill="{p["bg"]}" stroke="{edge}" stroke-opacity="0.5" stroke-width="2"/>"""
         f"""{dots}</svg>"""
     )
-    sys.stdout.write(f"{path.stem}\0icon\x1f{svg}\n")
-' "$dir" "$previews" |
-        fuzzel --dmenu --placeholder="Choose theme" --lines=12 --minimal-lines --line-height=38) || exit 0
+    label = path.stem + marker if active else path.stem
+    current = current or (label if active else "")
+    lines.append(f"{label}\0icon\x1f{svg}\n")
+menu.write_text("".join(lines))
+print(current)
+' "$dir" "$previews" "$menu" "$marker")
+    # Start the menu on the active theme, which is marked "(active)".
+    name=$(fuzzel --dmenu --placeholder="Choose theme" --lines=12 --minimal-lines --line-height=38 \
+            ${current:+--select="$current"} <"$menu") || exit 0
+    name=${name%"$marker"}
 fi
 
 file="$dir/$name.toml"
